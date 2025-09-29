@@ -1,0 +1,17 @@
+const express = require("express");
+const errorHandler = require("./middleware/errorHandler");
+const connectDB = require("./config/dbConnection");
+require("dotenv").config();
+const port = process.env.SERVER_PORT || 5000;
+
+connectDB();
+const app = express();
+
+app.use(express.json());
+
+app.use("/api/contacts", require("./routes/contactRoutes"));
+
+app.use(errorHandler);
+app.listen(port, () => {
+  console.log(`Listening on port : ${port}`);
+});
